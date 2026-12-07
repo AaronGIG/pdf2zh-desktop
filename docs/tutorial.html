@@ -149,7 +149,7 @@
       <span class="num">START</span>
       <h2>安装与启动</h2>
     </div>
-    <p class="lead">从 GitHub Release 下载 <code>pdf2zh-desktop-mac-vx.x.x.zip</code>，解压后把 <code>pdf2zh-desktop.app</code> 拖到「应用程序」即可。首次启动如果系统提示「无法验证开发者」，请去 <strong>系统设置 → 隐私与安全性</strong> 点「仍要打开」。</p>
+    <p class="lead">从 GitHub Release 下载 <code>pdf2zh-desktop-mac-vx.x.x.zip</code>，解压后把 <code>pdf2zh.app</code> 拖到「应用程序」即可。首次打开如果系统提示「Apple 无法验证“pdf2zh”」，先点「完成」（不要点「移到废纸篓」），再去 <strong>系统设置 → 隐私与安全性</strong> 点「仍要打开」。</p>
     <div class="notice info">
       <span class="ico">ⓘ</span>
       <div>
@@ -159,9 +159,9 @@
     <div class="notice warn">
       <span class="ico">⚠</span>
       <div>
-        <strong>提示「文件已损坏 / 已损坏，无法打开」？</strong> 不是真的损坏，是 macOS Gatekeeper 拦了未签名 App。终端跑一行解决：<br>
-        <code>xattr -cr /Applications/pdf2zh.app</code><br>
-        如果还在 Downloads 没拖：<code>xattr -cr ~/Downloads/pdf2zh.app</code>。也可以 Finder 里<strong>右键 → 打开</strong>（不是双击），弹窗点「打开」即可。
+        <strong>提示「Apple 无法验证“pdf2zh”」或「已损坏，无法打开」？</strong> 不是病毒，是 macOS 拦了没有购买苹果开发者认证的 App。先点「完成」（<b>不要点「移到废纸篓」</b>），打开 <strong>系统设置 → 隐私与安全性</strong>，在「安全性」一栏点「仍要打开」并输入电脑密码，再双击 pdf2zh 点「打开」。<br>
+        也可以在「终端」运行一行：<code>xattr -cr /Applications/pdf2zh.app</code>（还在「下载」里没拖：<code>xattr -cr ~/Downloads/pdf2zh.app</code>）。<br>
+        只需一次；v2.3.42 起软件会自动更新，之后不会再弹。macOS 14 及更早也可以 Finder 里右键 → 打开。
       </div>
     </div>
     <div class="notice tip">
@@ -766,8 +766,8 @@
       </div>
 
       <div class="card">
-        <div class="top"><h5>双击 App 提示「已损坏，无法打开」？</h5></div>
-        <p class="desc"><b>不是真的损坏</b>。macOS Gatekeeper 拦了未购买 Apple 开发者证书的 App。终端跑一行立刻解决：<br><code>xattr -cr /Applications/pdf2zh.app</code><br>或者 Finder 里<b>右键 → 打开</b>（不是双击），弹窗点「打开」即可，之后双击都正常。</p>
+        <div class="top"><h5>双击 App 提示「Apple 无法验证」或「已损坏，无法打开」？</h5></div>
+        <p class="desc"><b>不是病毒</b>，是 macOS 拦了没有购买苹果开发者认证的 App。先点「完成」（<b>不要点「移到废纸篓」</b>），打开<b>「系统设置 → 隐私与安全性」</b>，在「安全性」一栏点<b>「仍要打开」</b>，再双击 pdf2zh 点「打开」。<br>也可以在「终端」运行一行：<code>xattr -cr /Applications/pdf2zh.app</code>。只需一次，之后双击都正常；macOS 14 及更早也可以右键 → 打开。</p>
       </div>
 
       <div class="card">
