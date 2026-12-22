@@ -164,8 +164,8 @@ app = BUNDLE(
     info_plist={
         'CFBundleName': 'pdf2zh',
         'CFBundleDisplayName': 'pdf2zh-desktop',
-        'CFBundleVersion': '2.3.43',
-        'CFBundleShortVersionString': '2.3.43',
+        'CFBundleVersion': '2.3.44',
+        'CFBundleShortVersionString': '2.3.44',
         'LSMinimumSystemVersion': '13.0',
         'NSHighResolutionCapable': True,
         'LSApplicationCategoryType': 'public.app-category.productivity',

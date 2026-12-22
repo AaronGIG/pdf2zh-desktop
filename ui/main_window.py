@@ -4,6 +4,21 @@ pdf2zh for Mac — 完整版主窗口
 """
 
 import sys
+
+# v2.3.44: 打包版里 multiprocessing 会用「本程序 -B -S -I -c 'from multiprocessing.resource_tracker
+# import main;main(N)'」拉起辅助子进程。以前入口没处理这种启动方式，子进程把整个软件又启动一遍：
+# Zotero 静默翻译完主程序退出时，它抢到单实例通道并弹出一个孤儿主窗口，之后的右键翻译都转给它。
+# 这里在导入任何重模块之前拦下：交给 PyInstaller 的 freeze_support，参数校验没过也兜底执行后退出。
+if getattr(sys, "frozen", False):
+    import multiprocessing as _mp
+    _mp.freeze_support()
+    if len(sys.argv) >= 2 and sys.argv[-2] == "-c" and sys.argv[-1].startswith((
+            "from multiprocessing.resource_tracker import main",
+            "from multiprocessing.forkserver import main",
+            "from multiprocessing.semaphore_tracker import main")):
+        exec(sys.argv[-1])
+        sys.exit(0)
+
 import os
 import json
 import webbrowser
@@ -222,9 +237,13 @@ def _install_pdf2zh_color_fix():
                     cls = layout[cy, cx]
                     if child.get_text() == "•":
                         cls = 0
+                    # v2.3.44: 空格字符不按「字号小」判成角标（Wiley 等把词间空格放在 6.4pt 的
+                    # dummy-space 字体里，旧逻辑每个空格都成了 {vN}，逐词翻译、译文一词一空格）。
+                    # 公式内部（vstk 非空）的空格照旧。与内核 converter.py 同步。
                     if (
                         cls == 0
-                        or (cls == xt_cls and len(sstk[-1].strip()) > 1 and child.size < pstk[-1].size * 0.79)
+                        or (cls == xt_cls and len(sstk[-1].strip()) > 1 and child.size < pstk[-1].size * 0.79
+                            and not (child.get_text().isspace() and not vstk))
                         or vflag(child.fontname, child.get_text())
                         or (child.matrix[0] == 0 and child.matrix[3] == 0)
                     ):
@@ -779,7 +798,7 @@ def _load_active_glossary():
         return {}
 
 
-APP_VERSION = "2.3.43"  # v2.3.7: 检查更新用的单一版本号来源, 关于页的 QLabel 文案仍需手动同步
+APP_VERSION = "2.3.44"  # v2.3.7: 检查更新用的单一版本号来源, 关于页的 QLabel 文案仍需手动同步
 
 # ─── 苹果风配色 ─────────────────────────────────────────────
 
@@ -5631,7 +5650,7 @@ class SettingsPage(QWidget):
         guide_card = _card("sm"); guide_lo = QVBoxLayout(guide_card)
         guide_lo.setContentsMargins(12,8,12,8); guide_lo.setSpacing(1)
         for tip in [
-            "Google / Bing 免费但常被限流（按 IP，国内建议改用 DeepSeek）",
+            "Google 免费但常被限流，Bing 目前被微软拦截（国内建议改用 DeepSeek 或智谱）",
             "OpenAI 兼容接口可对接任意第三方服务",
             "Ollama 本地需先启动服务",
             "50 页以上建议开启分块翻译",

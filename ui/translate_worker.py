@@ -884,12 +884,21 @@ class TranslateWorker(QThread):
             # v2.3.41: 源语言「自动检测」传给内核的是 ""，Bing 只认 "auto-detect"，
             # 收到 "" 会返回错误对象（每段 KeyError: 0），整篇保持原文——默认设置
             # （Bing + 自动检测）就会撞上。Mac 内核 translator.py 不在仓库里，在这里补映射；
-            # Windows 内核已在 translator.py 里改。只影响 Bing，其它服务不动。
+            # Windows 内核已在 translator.py 里改。
+            # v2.3.44: 同类问题推广到所有要显式传源语言的服务：DeepL/Azure 不认 ""/auto，
+            # 映射成 None = 不传源语言、服务自己识别（DeepL 报 Value for 'source_lang' not supported）；
+            # DeepLX/腾讯/Google 认 "auto"。大模型类服务的提示词不用源语言，不动。
+            _AUTO_LANG = {"BingTranslator": "auto-detect", "DeepLTranslator": None, "AzureTranslator": None,
+                          "DeepLXTranslator": "auto", "TencentTranslator": "auto", "GoogleTranslator": "auto"}
             try:
-                from pdf2zh.translator import BingTranslator as _Bing
-                _m = dict(getattr(_Bing, "lang_map", None) or {})
-                _m.setdefault("", "auto-detect"); _m.setdefault("auto", "auto-detect")
-                _Bing.lang_map = _m
+                import pdf2zh.translator as _tr
+                for _cls_name, _code in _AUTO_LANG.items():
+                    _cls = getattr(_tr, _cls_name, None)
+                    if _cls is None:
+                        continue
+                    _m = dict(getattr(_cls, "lang_map", None) or {})
+                    _m.setdefault("", _code); _m.setdefault("auto", _code)
+                    _cls.lang_map = _m
             except Exception:
                 pass
 
